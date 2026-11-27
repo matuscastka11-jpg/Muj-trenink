@@ -1,0 +1,115 @@
+<!DOCTYPE html>
+<html lang="cs">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Můj trénink</title>
+<meta name="theme-color" content="#083d42">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="icon-192.png">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="Trénink">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;700;800&family=Barlow:wght@400;500;600;700&display=swap">
+<style>
+/* VOICE: věcný, sportovní deník — rychle přečíst ráno, odkliknout večer
+   IDEA: startovní číslo + tréninkový deník; každý trénink je karta s přesným postupem
+   PICTURE: dnešní karty tréninků s velkým časem a tlačítkem „hotovo“ hned nahoře
+   COLOUR and TYPE: hluboká tyrkysová Wörthersee, bílá, oranžová pro „hotovo“; Barlow Condensed + Barlow
+   LAYOUT: jeden sloupec max 640px, týdenní pás dnů nahoře, souhrn týdne dole */
+:root{color-scheme:light dark;
+--bg:light-dark(#f4f7f6,#0b1416);--card:light-dark(#ffffff,#132125);--ink:light-dark(#0e1d20,#e6efee);
+--muted:light-dark(#5a6d70,#93a8aa);--line:light-dark(#dbe4e3,#22353a);
+--lake:light-dark(#0d5c63,#3fb3ba);--lake-deep:light-dark(#083d42,#0d5c63);--on-lake:#f2fbfa;
+--acc:#ff6b1a;--acc-soft:light-dark(#ffe6d6,#3a2213);
+--swim:light-dark(#1f6fb2,#6cb6f0);--bike:light-dark(#c2561a,#f0985a);--run:light-dark(#2e8b4a,#6fd08c);
+--str:light-dark(#6b4fb0,#ad97ee);--fix:light-dark(#8a8f8c,#7d8a88);--rest:light-dark(#9a8a5a,#cdb97a)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 Barlow,system-ui,sans-serif;overflow-x:clip}
+button{font:inherit;color:inherit;cursor:pointer}
+button:focus-visible,input:focus-visible{outline:3px solid var(--acc);outline-offset:2px}
+.top{background:var(--lake-deep);color:var(--on-lake);padding:calc(22px + env(safe-area-inset-top,0px)) max(5vw,16px) 18px}
+.copy{margin-top:14px;width:100%;min-height:48px;border-radius:12px;border:2px solid var(--lake);background:transparent;color:var(--lake);font-weight:700;font-size:16px}
+textarea{width:100%;min-height:160px;margin-top:10px;font:14px/1.4 ui-monospace,monospace;border-radius:10px;border:1px solid var(--line);background:var(--card);color:var(--ink);padding:10px}
+.wrap{max-width:640px;margin:0 auto}
+.meta{display:flex;flex-wrap:wrap;gap:6px 14px;font-size:14px;opacity:.85}
+h1{font:800 clamp(34px,8vw,48px)/1.05 "Barlow Condensed",sans-serif;margin:6px 0 2px;text-wrap:balance}
+.sub{font-size:15px;opacity:.85}
+.week{display:flex;align-items:center;gap:6px;margin-top:16px}
+.nav{flex:none;width:40px;height:52px;border:0;border-radius:10px;background:rgba(255,255,255,.12);color:var(--on-lake);font-size:20px}
+.days{flex:1;display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:4px}
+.d{border:0;border-radius:10px;background:rgba(255,255,255,.08);color:var(--on-lake);padding:6px 0 7px;min-height:52px;display:flex;flex-direction:column;align-items:center;gap:1px}
+.d b{font:700 18px/1 "Barlow Condensed",sans-serif}.d small{font-size:12px;opacity:.8}
+.d.sel{background:var(--on-lake);color:var(--lake-deep)}
+.d .bar{width:60%;height:4px;border-radius:2px;background:rgba(255,255,255,.2);overflow:hidden;margin-top:3px}
+.d.sel .bar{background:var(--line)}.d .bar i{display:block;height:100%;background:var(--acc)}
+.d.today small{font-weight:700;opacity:1}
+.main{padding:18px max(5vw,16px) calc(48px + env(safe-area-inset-bottom,0px))}
+.msg{background:var(--acc-soft);border-radius:12px;padding:12px 14px;margin-bottom:16px;font-size:15px}
+.msg b{display:block;font:700 15px "Barlow Condensed",sans-serif;letter-spacing:.02em}
+.list{display:flex;flex-direction:column;gap:12px}
+.s{background:var(--card);border:1px solid var(--line);border-radius:14px;overflow:hidden;border-top:5px solid var(--c,var(--lake))}
+.s.fixed{border-top-width:1px;border-left:5px solid var(--fix);background:transparent}
+.s.done{opacity:.92}.s.done .ttl{text-decoration:line-through;text-decoration-color:var(--acc);text-decoration-thickness:2px}
+.hd{display:flex;gap:12px;padding:14px 14px 10px;align-items:flex-start}
+.tm{flex:none;font:700 20px/1.1 "Barlow Condensed",sans-serif;white-space:nowrap;min-width:58px}
+.tm small{display:block;font:500 13px Barlow,sans-serif;color:var(--muted)}
+.hb{flex:1}
+.tag{display:inline-block;font-size:13px;font-weight:600;color:var(--c,var(--muted))}
+.ttl{font:700 21px/1.15 "Barlow Condensed",sans-serif;margin:1px 0 0}
+.tgt{font-size:14px;color:var(--muted);margin-top:3px}
+.chk{flex:none;width:48px;height:48px;border-radius:50%;border:2px solid var(--line);background:transparent;display:grid;place-items:center}
+.chk svg{width:24px;height:24px;stroke:var(--muted);fill:none;stroke-width:3}
+.s.done .chk{background:var(--acc);border-color:var(--acc)}.s.done .chk svg{stroke:#fff}
+.steps{margin:0;padding:0 14px 12px 84px;list-style:none;counter-reset:st}
+.steps li{position:relative;padding:5px 0 5px 4px;border-top:1px dashed var(--line);font-size:15.5px}
+.steps li::before{counter-increment:st;content:counter(st);position:absolute;left:-26px;top:6px;width:20px;height:20px;border-radius:50%;background:var(--bg);font-size:12px;font-weight:700;display:grid;place-items:center;color:var(--muted)}
+.note{padding:0 14px 12px 84px;font-size:14px;color:var(--muted)}
+.fb{display:none;padding:10px 14px 14px;border-top:1px solid var(--line);background:color-mix(in srgb,var(--acc-soft) 45%,transparent)}
+.s.done .fb{display:block}
+.fb label{font-size:13px;font-weight:600;color:var(--muted)}
+.rpe{display:flex;flex-wrap:wrap;gap:4px;margin:4px 0 8px}
+.rpe button{width:36px;height:36px;border-radius:8px;border:1px solid var(--line);background:var(--card);font-weight:600;font-size:15px}
+.rpe button.on{background:var(--acc);border-color:var(--acc);color:#fff}
+.fb input{width:100%;font-size:16px;padding:10px 12px;border-radius:10px;border:1px solid var(--line);background:var(--card);color:var(--ink)}
+.empty{padding:28px 18px;text-align:center;color:var(--muted);border:1px dashed var(--line);border-radius:14px}
+h2{font:700 24px/1.1 "Barlow Condensed",sans-serif;margin:30px 0 10px}
+.sum{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:14px}
+.row{display:grid;grid-template-columns:76px minmax(0,1fr) auto;gap:10px;align-items:center;padding:5px 0;font-size:15px}
+.row .tr{height:10px;border-radius:5px;background:var(--bg);overflow:hidden}
+.row .tr i{display:block;height:100%;background:var(--c)}
+.row span:last-child{font-variant-numeric:tabular-nums;white-space:nowrap;color:var(--muted);font-size:14px;text-align:right}
+.tot{display:flex;justify-content:space-between;border-top:1px solid var(--line);margin-top:8px;padding-top:10px;font-weight:600}
+.foot{margin-top:24px;font-size:14px;color:var(--muted)}
+.status{font-size:13px;color:var(--muted);margin-top:8px;min-height:1em}
+@media(max-width:480px){.steps,.note{padding-left:44px}.steps li::before{left:-24px}.tm{min-width:50px;font-size:18px}.rpe button{width:32px}}
+@media(prefers-reduced-motion:no-preference){.chk{transition:background .15s,transform .15s}.chk:active{transform:scale(.9)}}
+</style>
+</head>
+<body>
+<header class="top"><div class="wrap">
+  <div class="meta"><span id="phase">Road to Klagenfurt</span><span id="togo"></span></div>
+  <h1 id="dayTitle">Dnes</h1>
+  <div class="sub" id="daySub"></div>
+  <div class="week">
+    <button class="nav" id="prev" aria-label="Předchozí týden">‹</button>
+    <div class="days" id="days"></div>
+    <button class="nav" id="next" aria-label="Další týden">›</button>
+  </div>
+</div></header>
+<main class="main"><div class="wrap">
+  <div id="msg"></div>
+  <div class="list" id="list"><div class="empty">Načítám plán…</div></div>
+  <div class="status" id="status"></div>
+  <h2 id="sumTitle">Tento týden</h2>
+  <div class="sum" id="sum"></div>
+  <button class="copy" id="copy">Zkopírovat týden pro Clauda</button>
+  <textarea id="report" hidden readonly></textarea>
+  <p class="foot">Plán upravuje Claude v chatu — napiš mu, co se změnilo (nemoc, zápas, únava), a appka si při dalším otevření stáhne novou verzi. Odškrtnutí a RPE se ukládají v telefonu; jednou týdně mu je zkopíruj tlačítkem výše. <span id="upd"></span></p>
+</div></main>
+<script src="app.js"></script>
+</body>
+</html>

@@ -1,0 +1,66 @@
+{
+  "meta": {
+    "raceDate": "2027-06-13",
+    "updated": "27. 11. 2026",
+    "message": "Base 2: hodně klidné vytrvalosti (Z2), 2× posilovna, 1× VO2max. Z2 = klidně, zvládneš mluvit v celých větách (RPE 3–4). Po každém tréninku odklikni a dej RPE — v neděli mi týden zkopíruj do chatu a podle toho plán upravím.",
+    "phases": [
+      {"n": "Base 2", "s": "2026-11-16", "e": "2027-01-10", "h": "10–12 h/týden"},
+      {"n": "Build 1", "s": "2027-01-11", "e": "2027-03-07", "h": "12–13 h/týden"},
+      {"n": "Build 2", "s": "2027-03-08", "e": "2027-05-02", "h": "13–14 h/týden"},
+      {"n": "Peak", "s": "2027-05-03", "e": "2027-05-30", "h": "12–14 h/týden"},
+      {"n": "Taper", "s": "2027-05-31", "e": "2027-06-13", "h": "4–6 h/týden"}
+    ]
+  },
+  "template": {
+    "mon": [
+      {"id": "mon-bike", "time": "09:00", "sport": "bike", "title": "Kolo – vytrvalost Z2", "min": 90, "target": "Z2 celou dobu, kadence 85–95",
+       "steps": ["10' rozjetí lehce", "70' Z2 souvisle – každých 10' 1' vysoká kadence 100+", "10' vyjetí lehce", "Pij každých 15'; nad 75' si vezmi i něco k jídlu"],
+       "note": "Za zimy klidně na trenažéru. Večer fotbal, tak nepřepaluj."},
+      {"id": "mon-fb", "time": "17:30–19:00", "sport": "fixed", "title": "Fotbal – trénink A-tým"},
+      {"id": "mon-dance", "time": "20:00–21:30", "sport": "fixed", "title": "Tanec v Praze"}
+    ],
+    "tue": [
+      {"id": "tue-school", "time": "08:15–13:30", "sport": "fixed", "title": "Škola FTVS (12:00 plavecká didaktika)"},
+      {"id": "tue-vo2", "time": "15:15", "sport": "run", "title": "Běh – VO2max 4×4", "min": 45, "target": "Úseky na 90–95 % max TF (RPE 8–9)",
+       "steps": ["12' rozklus lehce + 4× 20 s stupňovaný běh", "4× 4' tvrdě (90–95 % max TF)", "Mezi úseky 3' poklus", "5–8' vyklusání"],
+       "note": "Poslední úsek má být stejně rychlý jako první. Když nohy po víkendu nejedou, udělej jen 3 úseky."},
+      {"id": "tue-u17", "time": "17:00–18:00", "sport": "fixed", "title": "U17 – Liblice (hala)", "until": "2026-12-10"}
+    ],
+    "wed": [
+      {"id": "wed-school", "time": "09:15–12:30", "sport": "fixed", "title": "Škola FTVS (plavání, gymnastika)"},
+      {"id": "wed-gym", "time": "12:45", "sport": "strength", "title": "Posilovna A – síla", "min": 60, "target": "Hlavní cviky RPE 7–8, tempo 4010",
+       "steps": ["Rozcvička 8': kolo + mobilita kyčlí a hrudníku", "A1 Bulharský dřep 3×8/nohu, 90 s", "A2 Shyby (s váhou, když zvládneš) 3×5–6, 90 s", "B1 Trap-bar mrtvý tah 4×5, RPE 7–8, 2'", "B2 Tlak s jednoručkami na lavici 4×6, 2'", "C1 Výpony na lýtka 3×15 (pomalu dolů)", "C2 Pallof press 3×10/stranu", "D Výskoky na bednu 3×5 (do měkka, plná pauza)"],
+       "note": "Váhu přidávej, jen když všechny série vypadají technicky čistě. Po gymnastice se nejdřív najez."},
+      {"id": "wed-u17", "time": "17:30–18:30", "sport": "fixed", "title": "U17 – Kostelec (1/2 hřiště)", "until": "2026-12-10"}
+    ],
+    "thu": [
+      {"id": "thu-school", "time": "07:30–09:00", "sport": "fixed", "title": "Škola FTVS – sportovní modul"},
+      {"id": "thu-swim", "time": "09:15", "sport": "swim", "title": "Plavání – vytrvalost", "min": 60, "target": "≈2 000 m, hlavní série Z2",
+       "steps": ["300 m volně rozplavání", "4×50 m technika (catch-up / 6 kopů–1 záběr), pauza 15 s", "6×200 m kraul Z2, pauza 20 s – drž stejný čas na každé 200", "4×50 m s pull-buoyem, pauza 15 s", "200 m volně vyplavání"],
+       "note": "Pomalé a ekonomické – dýchej na obě strany (každý 3. záběr)."},
+      {"id": "thu-gym", "time": "10:30", "sport": "strength", "title": "Posilovna B – síla", "min": 45, "target": "RPE 7, tempo 3010",
+       "steps": ["A1 Výstup na bednu 3×8/nohu, 90 s", "A2 Přítah činky v předklonu 4×8, 90 s", "B1 Rumunský mrtvý tah 3×6, RPE 7, 2'", "B2 Tlak nad hlavu s jednoručkami 3×8", "C1 Kodaňský plank 3×20 s/stranu", "C2 Mrtvý brouk 3×10"],
+       "note": "Lehčí než A – nohy mají být v pátek a o víkendu čerstvé."}
+    ],
+    "fri": [
+      {"id": "fri-swim", "time": "09:30", "sport": "swim", "title": "Plavání – technika + tempo", "min": 60, "target": "≈2 000 m",
+       "steps": ["300 m rozplavání", "8×25 m technika (prsty po hladině / jedna ruka), pauza 15 s", "10×100 m kraul Z2–3, pauza 15 s", "4×50 m rychle, pauza 30 s", "200 m vyplavání"]},
+      {"id": "fri-run", "time": "16:00", "sport": "run", "title": "Běh – lehký Z2", "min": 40, "target": "Z2, RPE 3",
+       "steps": ["35' klidný běh Z2", "4× 15 s rovinky, mezi nimi 45 s chůze", "Protažení lýtek a kyčlí 5'"]},
+      {"id": "fri-u17", "time": "19:30–20:30", "sport": "fixed", "title": "U17 – Kostelec (1/2 hřiště)", "until": "2026-12-10"}
+    ],
+    "sat": [
+      {"id": "sat-bike", "time": "09:00", "sport": "bike", "title": "Kolo – dlouhá vytrvalost", "min": 150, "target": "Z2, kadence 85–95",
+       "steps": ["15' rozjetí", "2h Z2 souvisle (venku, nebo trenažér když mrzne)", "Jez 40–60 g sacharidů za hodinu, pij průběžně", "5' vyjetí"]},
+      {"id": "sat-brick", "time": "11:30", "sport": "run", "title": "Brick – běh hned po kole", "min": 15, "target": "Z2, lehce",
+       "steps": ["Do 5' po sesednutí z kola vyběhni", "15' lehký běh – zaměř se na rychlou kadenci kroků"]}
+    ],
+    "sun": [
+      {"id": "sun-run", "time": "09:00", "sport": "run", "title": "Běh – dlouhý Z2", "min": 75, "target": "Z2, RPE 3–4",
+       "steps": ["10' rozklus", "60' souvisle Z2 (rovina / mírně zvlněně)", "5' vyklusání", "Nad 60' si vezmi gel nebo pití se sacharidy"]},
+      {"id": "sun-mob", "time": "18:00", "sport": "rest", "title": "Mobilita + regenerace", "min": 20, "target": "Lehce",
+       "steps": ["Válec: lýtka, stehna, hýždě – 8'", "Mobilita kyčlí a hrudníku – 8'", "Plánování dalšího týdne – 4'"]}
+    ]
+  },
+  "days": {}
+}

@@ -2,7 +2,7 @@
 const DN=["Neděle","Pondělí","Úterý","Středa","Čtvrtek","Pátek","Sobota"];
 const DS=["Ne","Po","Út","St","Čt","Pá","So"];
 const KEYS=["sun","mon","tue","wed","thu","fri","sat"];
-const SPORT={swim:["Plavání","--swim"],bike:["Kolo","--bike"],run:["Běh","--run"],strength:["Posilovna","--str"],fixed:["Pevný bod","--fix"],rest:["Regenerace","--rest"],other:["Ostatní","--lake"]};
+const SPORT={swim:["Plavání","var(--swim)"],bike:["Kolo","var(--bike)"],run:["Běh","var(--run)"],strength:["Posilovna","var(--str)"],football:["Fotbal","#d9a400"],fixed:["Pevný bod","var(--fix)"],rest:["Regenerace","var(--rest)"],other:["Ostatní","var(--lake)"]};
 const st={plan:null,done:{},sel:null};
 const $=id=>document.getElementById(id);
 const esc=v=>String(v??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
@@ -23,7 +23,8 @@ function sessionsFor(ds){
   if(!st.plan)return[];
   const ov=(st.plan.days||{})[ds];
   let list;
-  if(ov&&Array.isArray(ov.sessions))list=ov.sessions;
+  if(Array.isArray(ov))list=ov;
+  else if(ov&&Array.isArray(ov.sessions))list=ov.sessions;
   else{const t=(st.plan.template||{})[KEYS[fromIso(ds).getDay()]];list=Array.isArray(t)?t:[]}
   return list.filter(s=>s&&(!s.from||ds>=s.from)&&(!s.until||ds<=s.until))
     .slice().sort((a,b)=>String(a.time||"").localeCompare(String(b.time||"")));
@@ -39,7 +40,7 @@ function renderHead(){
   const ph=(meta.phases||[]).find(p=>st.sel>=p.s&&st.sel<=p.e);
   $("phase").textContent=ph?ph.n+" · "+ph.h:"Road to Klagenfurt";
   const w=Math.ceil((fromIso(meta.raceDate||"2027-06-13")-fromIso(todayIso))/6048e5);
-  $("togo").textContent=w>=0?w+" týdnů do Klagenfurtu":"";
+  $("togo").textContent=w>=0?w+" týdnů do "+(meta.raceShort||"závodu"):"";
   const m=monday(d);let h="";
   for(let i=0;i<7;i++){
     const x=addD(m,i),xs=iso(x),ss=sessionsFor(xs).filter(checkable),dn=ss.filter(s=>(doneOf(xs,s.id)||{}).done).length;
@@ -59,7 +60,7 @@ function renderList(){
     const sp=SPORT[s.sport]||SPORT.other,dn=doneOf(st.sel,s.id),isD=dn&&dn.done,fx=!checkable(s),t=String(s.time||"").split("–");
     const steps=Array.isArray(s.steps)&&s.steps.length?`<ol class="steps">${s.steps.map(x=>`<li>${esc(x)}</li>`).join("")}</ol>`:"";
     const rpe=[1,2,3,4,5,6,7,8,9,10].map(n=>`<button data-rpe="${n}" class="${dn&&dn.rpe===n?"on":""}" aria-label="RPE ${n}">${n}</button>`).join("");
-    return `<article class="s${fx?" fixed":""}${isD?" done":""}" style="--c:var(${sp[1]})" data-id="${esc(s.id)}">
+    return `<article class="s${fx?" fixed":""}${isD?" done":""}" style="--c:${sp[1]}" data-id="${esc(s.id)}">
       <div class="hd"><div class="tm">${esc(t[0])}<small>${s.min?esc(s.min)+" min":esc(t[1]||"")}</small></div>
       <div class="hb"><span class="tag">${esc(sp[0])}</span><h3 class="ttl">${esc(s.title)}</h3>${s.target?`<div class="tgt">${esc(s.target)}</div>`:""}</div>
       ${fx?"":`<button class="chk" data-chk aria-pressed="${isD?"true":"false"}" aria-label="Označit jako hotové"><svg viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></button>`}</div>
@@ -79,7 +80,7 @@ function weekData(){
 function renderSum(){
   const{m,agg,pT,dT}=weekData();
   $("sumTitle").textContent=iso(m)===iso(monday(fromIso(todayIso)))?"Tento týden":"Týden od "+m.getDate()+". "+(m.getMonth()+1)+".";
-  const rows=Object.keys(agg).map(k=>{const a=agg[k],sp=SPORT[k];return `<div class="row" style="--c:var(${sp[1]})"><span>${sp[0]}</span><span class="tr"><i style="width:${a.p?Math.round(a.d/a.p*100):0}%"></i></span><span>${fmt(a.d)} / ${fmt(a.p)} h</span></div>`}).join("");
+  const rows=Object.keys(agg).map(k=>{const a=agg[k],sp=SPORT[k];return `<div class="row" style="--c:${sp[1]}"><span>${sp[0]}</span><span class="tr"><i style="width:${a.p?Math.round(a.d/a.p*100):0}%"></i></span><span>${fmt(a.d)} / ${fmt(a.p)} h</span></div>`}).join("");
   $("sum").innerHTML=rows?rows+`<div class="tot"><span>Celkem odjeto</span><span>${fmt(dT)} / ${fmt(pT)} h</span></div>`:'<div class="empty" style="border:0;padding:8px">Žádné tréninky v plánu.</div>';
 }
 function render(){renderHead();renderList();renderSum();
